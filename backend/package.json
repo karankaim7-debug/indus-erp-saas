@@ -1,0 +1,9 @@
+{
+  "name": "indus-erp-backend",
+  "version": "1.0.0",
+  "description": "Indus ERP Multi-Tenant School SaaS Backend API with Real-Time SSE Sync",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

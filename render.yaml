@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: indus-erp-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: "echo 'No build step needed'"
+    startCommand: "node server.js"
+    envVars:
+      - key: PORT
+        value: 4000
+      - key: INDUS_TOKEN_SECRET
+        generateValue: true

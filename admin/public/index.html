@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indus ERP — School Admin Panel</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="authOverlay" class="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-logo">AD</div>
+        <div>
+          <h2>Indus ERP Admin</h2>
+          <p>Sign in with School Admin credentials</p>
+        </div>
+      </div>
+      <div id="authError" class="auth-error hidden"></div>
+      <form onsubmit="handleLogin(event)">
+        <div class="field" style="margin-bottom:12px;">
+          <label>Admin Email</label>
+          <input id="loginEmail" type="email" required value="admin@indusdelhi.edu.in" />
+        </div>
+        <div class="field" style="margin-bottom:16px;">
+          <label>Password</label>
+          <input id="loginPassword" type="password" required value="admin123" />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Sign In to Admin Panel</button>
+      </form>
+      <div class="demo-pills">
+        <button type="button" class="demo-pill" onclick="fillDemo('admin@indusdelhi.edu.in','admin123')">Indus Delhi Admin</button>
+        <button type="button" class="demo-pill" onclick="fillDemo('office@greenvalleyjpr.edu.in','admin123')">Green Valley Admin</button>
+      </div>
+    </div>
+  </div>
+  <div class="app-shell hidden" id="appShell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">AD</div>
+        <div>
+          <div class="brand-title">Indus ERP</div>
+          <div class="brand-sub">School Admin Panel</div>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <label for="schoolSelect">Managed School</label>
+        <select id="schoolSelect"></select>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-tab="dashboard">Dashboard</button>
+        <button class="nav-item" data-tab="students">Students</button>
+        <button class="nav-item" data-tab="teachers">Teachers & Staff</button>
+        <button class="nav-item" data-tab="attendance">Attendance</button>
+        <button class="nav-item" data-tab="timetable">Timetable</button>
+        <button class="nav-item" data-tab="exams">Exams & Grades</button>
+        <button class="nav-item" data-tab="fees">Fees & Finance</button>
+        <button class="nav-item" data-tab="leaves">Leave Approvals</button>
+        <button class="nav-item" data-tab="notices">Notices</button>
+        <button class="nav-item" data-tab="library">Library</button>
+        <button class="nav-item" data-tab="transport">Transport</button>
+        <button class="nav-item" data-tab="messages">Messages Inbox</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="handleLogout()">Sign Out</button>
+        <div class="portal-links">
+          <a href="http://localhost:3001" target="_blank">User Portal ↗</a>
+          <a href="http://localhost:3003" target="_blank">Super Admin ↗</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Admin Dashboard</h1>
+          <p id="pageSubtitle" class="muted">Loading school data...</p>
+        </div>
+        <div class="topbar-actions">
+          <span id="syncBadge" class="badge badge-live">
+            <span class="dot"></span> Live Sync Connected
+          </span>
+          <div class="user-pill">School Admin</div>
+        </div>
+      </header>
+
+      <section id="contentArea" class="content"></section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="app.js"></script>
+</body>
+</html>

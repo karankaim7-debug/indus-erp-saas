@@ -1,0 +1,9 @@
+{
+  "name": "indus-erp-admin",
+  "version": "1.0.0",
+  "description": "Indus ERP School Admin Panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

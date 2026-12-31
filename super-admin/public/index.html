@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indus ERP — Super Admin SaaS Control Center</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="authOverlay" class="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-logo">SA</div>
+        <div>
+          <h2>Indus ERP Super Admin</h2>
+          <p>SaaS Owner Control Center Sign In</p>
+        </div>
+      </div>
+      <div id="authError" class="auth-error hidden"></div>
+      <form onsubmit="handleLogin(event)">
+        <div class="field" style="margin-bottom:12px;">
+          <label>Super Admin Email</label>
+          <input id="loginEmail" type="email" required value="superadmin@induserp.in" />
+        </div>
+        <div class="field" style="margin-bottom:16px;">
+          <label>Password</label>
+          <input id="loginPassword" type="password" required value="super123" />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Sign In as SaaS Owner</button>
+      </form>
+      <div class="demo-pills">
+        <button type="button" class="demo-pill" onclick="fillDemo('superadmin@induserp.in','super123')">Demo Super Admin</button>
+      </div>
+    </div>
+  </div>
+  <div class="app-shell hidden" id="appShell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">SA</div>
+        <div>
+          <div class="brand-title">Indus ERP</div>
+          <div class="brand-sub">SaaS Super Admin</div>
+        </div>
+      </div>
+
+      <nav class="nav" style="margin-top:18px;">
+        <button class="nav-item active" data-tab="overview">SaaS Overview</button>
+        <button class="nav-item" data-tab="schools">Schools (Tenants)</button>
+        <button class="nav-item" data-tab="modules">Module Controls</button>
+        <button class="nav-item" data-tab="plans">Subscription Plans</button>
+        <button class="nav-item" data-tab="broadcasts">Global Broadcasts</button>
+        <button class="nav-item" data-tab="audit">Live Audit & Sync</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-reset" onclick="resetDemo()">Reset Demo Data</button>
+        <button class="btn-logout" onclick="handleLogout()">Sign Out</button>
+        <div class="portal-links">
+          <a href="http://localhost:3001" target="_blank">User Portal ↗</a>
+          <a href="http://localhost:3002" target="_blank">Admin Panel ↗</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">SaaS Overview</h1>
+          <p id="pageSubtitle" class="muted">Multi-school cloud tenant control plane</p>
+        </div>
+        <div class="topbar-actions">
+          <span id="syncBadge" class="badge badge-live">
+            <span class="dot"></span> Live Sync Connected
+          </span>
+          <div class="user-pill">SaaS Owner</div>
+        </div>
+      </header>
+
+      <section id="contentArea" class="content"></section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="app.js"></script>
+</body>
+</html>

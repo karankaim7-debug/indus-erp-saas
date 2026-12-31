@@ -1,0 +1,9 @@
+{
+  "name": "indus-erp-super-admin",
+  "version": "1.0.0",
+  "description": "Indus ERP SaaS Super Admin Panel (Multi-School Management)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

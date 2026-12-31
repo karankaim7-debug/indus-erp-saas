@@ -1,0 +1,9 @@
+{
+  "name": "indus-erp-normal-user",
+  "version": "1.0.0",
+  "description": "Indus ERP Normal User Portal (Student / Parent / Teacher)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indus ERP — User Portal (Student / Parent / Teacher)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Auth Overlay -->
+  <div id="authOverlay" class="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-logo">IE</div>
+        <div>
+          <h2>Indus ERP</h2>
+          <p>Sign in to Student, Parent or Teacher Portal</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="setAuthMode('login')">Sign In</button>
+        <button class="auth-tab" id="tabRegister" onclick="setAuthMode('register')">Create Account</button>
+      </div>
+
+      <div id="authError" class="auth-error hidden"></div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="field" style="margin-bottom:12px;">
+          <label>Email Address</label>
+          <input id="loginEmail" type="email" required value="student@indusdelhi.edu.in" />
+        </div>
+        <div class="field" style="margin-bottom:16px;">
+          <label>Password</label>
+          <input id="loginPassword" type="password" required value="student123" />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Sign In Securely</button>
+      </form>
+
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <div class="field" style="margin-bottom:10px;">
+          <label>Full Name</label>
+          <input id="regName" required placeholder="Your full name" />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label>Email Address</label>
+          <input id="regEmail" type="email" required placeholder="name@school.edu.in" />
+        </div>
+        <div class="form-grid" style="margin-bottom:10px;">
+          <div class="field">
+            <label>Role</label>
+            <select id="regRole">
+              <option value="Student">Student</option>
+              <option value="Parent">Parent</option>
+              <option value="Teacher">Teacher</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input id="regPassword" type="password" required minlength="4" placeholder="Min 4 chars" />
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Register & Enter Portal</button>
+      </form>
+
+      <div class="demo-pills">
+        <button type="button" class="demo-pill" onclick="fillDemo('student@indusdelhi.edu.in','student123')">Demo Student</button>
+        <button type="button" class="demo-pill" onclick="fillDemo('parent@indusdelhi.edu.in','parent123')">Demo Parent</button>
+        <button type="button" class="demo-pill" onclick="fillDemo('teacher@indusdelhi.edu.in','teacher123')">Demo Teacher</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell hidden" id="appShell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">IE</div>
+        <div>
+          <div class="brand-title">Indus ERP</div>
+          <div class="brand-sub">User Portal</div>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <label for="schoolSelect">Connected School</label>
+        <select id="schoolSelect"></select>
+        <label for="roleSelect" style="margin-top:10px;">Active Role</label>
+        <select id="roleSelect">
+          <option value="Student">Student (Aarav Sharma)</option>
+          <option value="Parent">Parent (Vikram Sharma)</option>
+          <option value="Teacher">Teacher (Mrs. Neha Kapoor)</option>
+        </select>
+      </div>
+
+      <nav class="nav" id="sidebarNav">
+        <button class="nav-item active" data-tab="dashboard">Dashboard</button>
+        <button class="nav-item" data-tab="attendance">Attendance</button>
+        <button class="nav-item" data-tab="timetable">Timetable</button>
+        <button class="nav-item" data-tab="assignments">Assignments</button>
+        <button class="nav-item" data-tab="exams">Exams & Results</button>
+        <button class="nav-item" data-tab="fees">Fees & Payments</button>
+        <button class="nav-item" data-tab="leaves">Leave Requests</button>
+        <button class="nav-item" data-tab="library">Library</button>
+        <button class="nav-item" data-tab="transport">Transport</button>
+        <button class="nav-item" data-tab="notices">Notices</button>
+        <button class="nav-item" data-tab="messages">Messages</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="handleLogout()">Sign Out</button>
+        <div class="portal-links">
+          <a href="http://localhost:3002" target="_blank">Admin Panel ↗</a>
+          <a href="http://localhost:3003" target="_blank">Super Admin ↗</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSubtitle" class="muted">Loading school data...</p>
+        </div>
+        <div class="topbar-actions">
+          <span id="syncBadge" class="badge badge-live">
+            <span class="dot"></span> Live Sync Connected
+          </span>
+          <div class="user-pill" id="userPill">Student</div>
+        </div>
+      </header>
+
+      <div id="schoolDisabledBanner" class="banner-warning hidden">
+        This school is currently suspended by Super Admin. Please contact your school administrator.
+      </div>
+
+      <section id="contentArea" class="content"></section>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
